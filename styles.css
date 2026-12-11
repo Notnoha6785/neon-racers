@@ -1,0 +1,211 @@
+:root {
+  color-scheme: dark;
+  --ink: #05040d;
+  --panel: rgba(12, 8, 31, 0.94);
+  --cyan: #42edf7;
+  --violet: #9d72ff;
+  --pink: #ff4ecd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  font-family: Inter, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.25), transparent 30rem),
+    linear-gradient(145deg, #09051a, #020207 75%);
+  color: #f7f5ff;
+}
+
+.game-shell {
+  width: min(1280px, 100vw);
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.topbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-size: clamp(1.7rem, 4vw, 3.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-style: italic;
+  text-shadow: 4px 4px 0 #5732a7;
+}
+
+h2 { margin: 8px 0 20px; font-size: 2rem; }
+
+.lap-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: #d8d4ef;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+
+.lap-status strong {
+  margin-top: 4px;
+  color: white;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  background: #090621;
+}
+
+canvas { width: 100%; height: 100%; display: block; }
+
+.panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(400px, calc(100% - 32px));
+  transform: translate(-50%, -50%);
+  padding: 28px;
+  border: 1px solid rgba(66, 237, 247, 0.38);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(157, 114, 255, 0.05);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.hidden { display: none !important; }
+
+label {
+  display: block;
+  margin: 12px 0;
+  text-align: left;
+  color: #bbb4d7;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+input {
+  width: 100%;
+  height: 44px;
+  margin-top: 7px;
+  border: 1px solid #51477a;
+  border-radius: 5px;
+  outline: none;
+  background: rgba(3, 2, 12, 0.7);
+  color: white;
+  padding: 0 13px;
+  font: 800 0.9rem Inter, sans-serif;
+  text-transform: uppercase;
+}
+
+input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(66, 237, 247, 0.1); }
+
+button {
+  height: 46px;
+  border: 1px solid #66579a;
+  border-radius: 5px;
+  background: #17112e;
+  color: white;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+button:hover { transform: translateY(-1px); border-color: var(--cyan); }
+
+.primary {
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, #6244b7, #2f9ac4);
+  box-shadow: 0 8px 24px rgba(66, 237, 247, 0.16);
+}
+
+.secondary { width: 100%; }
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.status {
+  min-height: 18px;
+  margin: 14px 0 0;
+  color: #9ea2c4;
+  font-size: 0.76rem;
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(5rem, 18vw, 12rem);
+  font-weight: 1000;
+  font-style: italic;
+  color: white;
+  text-shadow: 8px 8px 0 #6639cc, -5px -5px 0 rgba(66, 237, 247, 0.7);
+  pointer-events: none;
+}
+
+#results strong {
+  display: block;
+  margin: 18px 0;
+  color: var(--cyan);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#againButton { width: 100%; }
+
+footer {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 38px);
+  color: #9892b4;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+kbd {
+  display: inline-grid;
+  min-width: 28px;
+  height: 28px;
+  margin-right: 4px;
+  place-items: center;
+  border: 1px solid #5f5683;
+  border-radius: 4px;
+  background: #15112a;
+  color: white;
+  box-shadow: 0 3px 0 #090711;
+}
+
+@media (max-width: 700px) {
+  .game-shell { padding: 8px; }
+  .topbar { height: 68px; }
+  footer { gap: 6px; justify-content: space-around; }
+  footer span { font-size: 0; }
+  kbd { font-size: 0.68rem; }
+  .panel { padding: 18px; }
+  h2 { font-size: 1.45rem; }
+}
